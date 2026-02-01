@@ -17,8 +17,8 @@ const  pool = new Pool({
   connectionString:`${process.env.CONNECTION_STRING}`
 })
 
-
 const initDb = async () => {
+  // Users table
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
@@ -32,6 +32,7 @@ const initDb = async () => {
     );
   `);
 
+  // Todos table
   await pool.query(`
     CREATE TABLE IF NOT EXISTS todos (
       id SERIAL PRIMARY KEY,
@@ -44,6 +45,8 @@ const initDb = async () => {
       updated_at TIMESTAMP DEFAULT NOW()
     );
   `);
+
+  console.log("Tables created successfully!");
 };
 
 
@@ -55,7 +58,7 @@ app.get('/', (req:Request, res: Response) => {
   res.send('Hello next level developer!')
 })
 
-app.post('/', (req:Request, res: Response)=>{
+app.post('/users', (req:Request, res: Response)=>{
   res.status(201).send({
     message: "api working",
     status: "success"
